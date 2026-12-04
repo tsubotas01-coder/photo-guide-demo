@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光を読む写真塾｜撮影ガイド</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+    margin: 0; padding: 0; background: #f7f4ee; color: #2b2b2b;
+    font-size: 17px; line-height: 1.75;
+    max-width: 480px; margin-left: auto; margin-right: auto;
+  }
+  header { background: #37503a; color: #fff; padding: 16px 16px 12px; }
+  header h1 { font-size: 22px; margin: 0 0 2px; }
+  header p { margin: 0; font-size: 14px; opacity: 0.92; }
+  main { padding: 14px; }
+  .note {
+    background: #fff8e1; border: 1px solid #e0c96a; border-radius: 8px;
+    padding: 10px 12px; font-size: 13px; margin-bottom: 16px;
+  }
+  .intro {
+    background: #fff; border-radius: 10px; padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 18px;
+  }
+  .intro p { margin: 6px 0; }
+  .intro .story { background: #fdf3e7; border-radius: 8px; padding: 10px 12px; }
+  h2 { font-size: 18px; margin: 20px 0 8px; }
+  .searchbox input {
+    width: 100%; font-size: 18px; padding: 14px 12px;
+    border: 2px solid #37503a; border-radius: 10px; background: #fff;
+  }
+  .results { margin-top: 8px; }
+  .item-btn {
+    display: block; width: 100%; text-align: left;
+    font-size: 17px; padding: 14px 12px; margin-bottom: 8px;
+    background: #fff; border: 1px solid #b9c8ba; border-radius: 10px; cursor: pointer;
+  }
+  .item-btn small { display: block; color: #777; font-size: 13px; }
+  .no-result { color: #777; font-size: 15px; padding: 6px 2px; }
+  /* 条件で選ぶ */
+  .cond {
+    background: #fff; border: 2px solid #37503a; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .cond h2 { margin-top: 0; }
+  .cond-group { margin-bottom: 12px; }
+  .cond-group p { margin: 4px 0 6px; font-weight: bold; }
+  .cond-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cond-btn {
+    font-size: 16px; padding: 12px 14px; border-radius: 999px;
+    border: 2px solid #8aa48c; background: #fff; color: #2b2b2b; cursor: pointer;
+  }
+  .cond-btn.selected { background: #37503a; border-color: #37503a; color: #fff; font-weight: bold; }
+  .guide {
+    background: #eef4ee; border-radius: 8px; padding: 12px 14px; margin-top: 14px;
+  }
+  .guide h3 { margin: 0 0 8px; font-size: 18px; color: #37503a; }
+  .guide table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .guide th, .guide td { text-align: left; padding: 6px 6px; border-bottom: 1px dashed #b9c8ba; vertical-align: top; }
+  .guide th { width: 34%; color: #37503a; white-space: nowrap; }
+  .guide ul { margin: 6px 0; padding-left: 22px; }
+  .guide .wait { color: #777; margin: 0; }
+  .guide .scene-link { font-size: 15px; margin: 10px 0 0; }
+  /* 場面で選ぶ */
+  .scene-btn.matched { border: 2px solid #d29a4b; background: #fffaf0; }
+  .badge {
+    display: inline-block; background: #d29a4b; color: #fff; font-size: 12px;
+    border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle;
+  }
+  .scene-btn.dim { opacity: 0.62; }
+  /* タグ */
+  .tags { margin: 2px 0 8px; }
+  .tag {
+    display: inline-block; border: 1px solid #8aa48c; color: #37503a;
+    border-radius: 999px; padding: 2px 10px; font-size: 13px; margin-right: 6px; background: #f2f6f2;
+  }
+  .checklist {
+    background: #fff; border: 2px solid #37503a; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .checklist h2 { margin-top: 0; }
+  .checklist ul { list-style: none; padding: 0; margin: 6px 0; }
+  .checklist li { padding: 8px 0; border-bottom: 1px dashed #ddd; }
+  .checklist label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .checklist input[type="checkbox"] { width: 26px; height: 26px; margin-top: 3px; flex-shrink: 0; }
+  .progress { font-weight: bold; color: #37503a; margin: 8px 0 0; }
+  .panel {
+    background: #fff; border-radius: 10px; padding: 16px;
+    margin-top: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .panel h3 { margin: 0 0 8px; font-size: 20px; color: #37503a; }
+  .panel h4 { margin: 16px 0 6px; font-size: 16px; }
+  .panel p { margin: 4px 0; }
+  .panel ol, .panel ul.points { margin: 6px 0; padding-left: 22px; }
+  .panel ol li, .panel ul.points li { padding: 4px 0; }
+  .voice {
+    background: #fdf3e7; border-left: 5px solid #d29a4b; border-radius: 4px;
+    padding: 10px 12px; margin-top: 6px;
+  }
+  .voice .who { font-weight: bold; font-size: 14px; color: #9a6b25; margin: 0 0 4px; }
+  .help { background: #eef4ee; border-radius: 8px; padding: 10px 12px; }
+  .link-btn {
+    margin-top: 12px; font-size: 16px; padding: 12px 18px; border-radius: 8px;
+    border: 1px solid #37503a; background: #eef4ee; color: #37503a; cursor: pointer; width: 100%;
+  }
+  .reset-btn {
+    margin-top: 12px; font-size: 16px; padding: 12px 18px; border-radius: 8px;
+    border: 1px solid #888; background: #fff; cursor: pointer; width: 100%;
+  }
+  .grow {
+    background: #fff; border: 2px dashed #8aa48c; border-radius: 10px;
+    padding: 14px 16px; margin-top: 24px;
+  }
+  .grow h2 { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip {
+    border: 1px solid #bbb; color: #888; border-radius: 999px;
+    padding: 6px 12px; font-size: 14px; background: #fafafa;
+  }
+  footer { text-align: center; font-size: 12px; color: #777; padding: 16px 10px 26px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>光を読む写真塾</h1>
+  <p>撮影ガイド（条件で探す・一眼カメラ用）</p>
+</header>
+<main>
+  <div class="note">
+    これは講座の見本（完成形）です。高橋修一（68歳・架空の人物）が、長年の写真経験をもとに作ったという設定の教材用サンプルです。設定値は一般的な目安です。
+  </div>
+
+  <div class="intro">
+    <p><strong>このガイドの届け先</strong><br>
+    写真を始めたばかりの同世代の友人へ。撮影の現場で、撮る直前にスマホで開いて使うガイドです。設定で迷わず、撮りたい写真が撮れるように作りました。</p>
+    <p class="story">きっかけは、友人のひと言でした。「孫の運動会で、走る孫を撮ったのに、どれもぶれてしまった」。このガイドは、その友人が次の運動会で困らないように、という思いから生まれました。</p>
+  </div>
+
+  <div class="cond">
+    <h2>条件で選ぶ</h2>
+    <p>「何を・どう・どこで」撮るかを選ぶと、その条件に合った一般的な設定の目安が出ます。3つとも選んでください。</p>
+    <div class="cond-group">
+      <p>被写体（何を撮るか）</p>
+      <div class="cond-btns" id="cond-subject">
+        <button class="cond-btn" data-value="person">人物</button>
+        <button class="cond-btn" data-value="land">風景</button>
+        <button class="cond-btn" data-value="mono">物撮り・その他</button>
+      </div>
+    </div>
+    <div class="cond-group">
+      <p>動き（被写体は動くか）</p>
+      <div class="cond-btns" id="cond-motion">
+        <button class="cond-btn" data-value="move">動いている</button>
+        <button class="cond-btn" data-value="still">静止している</button>
+      </div>
+    </div>
+    <div class="cond-group">
+      <p>場所（どこで撮るか）</p>
+      <div class="cond-btns" id="cond-place">
+        <button class="cond-btn" data-value="out">屋外</button>
+        <button class="cond-btn" data-value="in">室内</button>
+      </div>
+    </div>
+    <div class="guide" id="guide">
+      <p class="wait" id="guide-wait">上の3つを選ぶと、ここに撮影ガイドが出ます。</p>
+      <div id="guide-body" class="hidden">
+        <h3 id="guide-title"></h3>
+        <table id="guide-table"></table>
+        <h4>撮り方のポイント</h4>
+        <ul id="guide-points"></ul>
+        <p class="scene-link" id="guide-scenes"></p>
+      </div>
+    </div>
+  </div>
+
+  <h2>場面で選ぶ</h2>
+  <p>具体的な場面からも探せます。上の「条件で選ぶ」を選ぶと、合う場面が前に出て目立つようになります。</p>
+  <div id="scene-list"></div>
+
+  <div class="checklist">
+    <h2>撮影前チェックリスト</h2>
+    <p>撮り始める前に、上から順に確かめてください（運動会など、撮り直しのきかない場面では特に大事です）。</p>
+    <ul id="precheck">
+      <li><label><input type="checkbox"><span>バッテリーは満タン（予備があれば持った）</span></label></li>
+      <li><label><input type="checkbox"><span>メモリーカードの空き容量を確認した</span></label></li>
+      <li><label><input type="checkbox"><span>レンズの前面が汚れていないか見た</span></label></li>
+      <li><label><input type="checkbox"><span>撮影モードとシャッター速度を場面に合わせた（運動会ならシャッター速度優先で1/1000秒）</span></label></li>
+      <li><label><input type="checkbox"><span>ピントの合わせ方を決めた（動く相手ならAF-C＋ゾーンAF）</span></label></li>
+      <li><label><input type="checkbox"><span>試し撮りをして、明るさとピントを確認した</span></label></li>
+    </ul>
+    <p class="progress" id="precheck-progress">0／6 済み</p>
+    <button class="reset-btn" id="precheck-reset">チェックを全部外す</button>
+  </div>
+
+  <h2>言葉で探す</h2>
+  <div class="searchbox">
+    <input type="search" id="search" placeholder="例：ぼかし、夕焼け、ぶれ、夜景、構図、運動会" autocomplete="off">
+  </div>
+  <div class="results" id="results"></div>
+
+  <h2>選んで探す（撮りたい絵から）</h2>
+  <div id="item-list"></div>
+
+  <div id="panel-bokeh" class="panel hidden">
+    <h3>背景をぼかして人物を浮かび上がらせたい</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">静止している</span><span class="tag">屋外・室内</span></p>
+    <h4>方法と設定</h4>
+    <p>ぼけの大きさは「絞り」「焦点距離」「距離の関係」で決まります。絞りは開放側（F1.8〜F2.8など数字の小さい方）、ズームは望遠側（85mm前後が目安）を使い、人物と背景の間をできるだけ離します。ピントは目に合わせます（瞳AFがあればオン）。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>絞り優先モード（A／Av）にして、絞りを開放にします</li>
+      <li>ズームを望遠側にします</li>
+      <li>人物に、背景から離れた場所に立ってもらいます</li>
+      <li>自分も少し下がって、望遠で人物を画面に入れます</li>
+      <li>目にピントを合わせて撮ります</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>背景がぼけて、人物が際立っているか</li>
+      <li>目にピントが合っているか（再生して拡大して確かめる）</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>ぼかしたいとき、私は「まず距離、次に望遠、最後に絞り」の順で考えます。絞りを開けるだけより、人物と背景を離すほうが、ずっと大きくぼけるからです。設定の前に、まず立ち位置です。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>ぼけが弱いときは、人物と背景の距離をさらに離すか、もう一段望遠側にします。ピントが目以外に合うときは、AFのエリアを狭くするか、瞳AFを使います。</p>
+    </div>
+  </div>
+
+  <div id="panel-sunset" class="panel hidden">
+    <h3>夕景をきれいに撮りたい</h3>
+    <p class="tags"><span class="tag">風景</span><span class="tag">静止している</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>夕景の色は、ホワイトバランスと露出で決まります。ホワイトバランスを「晴天」や「曇天」に固定するとオレンジ色が残ります（オートのままだと色が薄くなることがあります）。露出補正は−0.7〜−1.3ほどマイナスにすると、色が濃くなります。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>ホワイトバランスを「晴天」または「曇天」に固定します</li>
+      <li>露出補正を−1.0前後にします</li>
+      <li>水平が出ているか、画面の端で確かめます</li>
+      <li>日没の前後で空の色は刻々と変わるので、間を置いて何枚か撮ります</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>空の色の濃さと、明るいところから暗いところへの移り変わり</li>
+      <li>水平が傾いていないか</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>夕景は「明るく撮る」のが正解とは限りません。少し暗めに撮るほうが色は濃くなります。私は、太陽が沈んだ直後よりも、その10分後がいちばん色が深いと感じています。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>色が薄いときは、露出補正をさらにマイナスにし、ホワイトバランスを「曇天」に変えます。空が白く飛ぶときは、測光を空の明るい部分に寄せます。</p>
+    </div>
+  </div>
+
+  <div id="panel-kids" class="panel hidden">
+    <h3>動く子どもをぶらさず撮りたい</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">動いている</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>動く相手を止める決め手はシャッター速度です。走る子どもなら1/1000秒が安心の目安です。シャッター速度優先モード（S／Tv）で速度を固定し、ISO感度はオートにします。ピントはAF-C（動きに追随する方式）にし、AFエリアはゾーンやトラッキング、連写も使います。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>シャッター速度優先モードにして、1/1000秒にします</li>
+      <li>ISO感度をオートにします</li>
+      <li>AFをAF-Cにし、エリアはゾーンAFにします</li>
+      <li>連写に設定します</li>
+      <li>シャッターを半押ししたまま相手を追い続け、見せ場で連写します</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>再生して拡大し、顔や目が止まって写っているか</li>
+      <li>暗くなりすぎていないか（ISOが上がりすぎていないか）</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>ぶれた写真は後から直せませんが、少しざらついた写真は残せます。迷ったら速度を優先します。あとは、やみくもに追いかけず、ゴール前など「ここを通る」という場所を先に決めて待ち構えるのが、私のやり方です。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>暗くて速度が上がらないときは、ISO感度の上限を上げるか、絞りを開けます。ピントが外れやすいときは、AFエリアを広めにし、相手に近づきすぎないようにします。</p>
+    </div>
+  </div>
+
+  <div id="panel-night" class="panel hidden">
+    <h3>夜景を手持ちで撮りたい</h3>
+    <p class="tags"><span class="tag">風景</span><span class="tag">静止している</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>手持ちの夜景は「光を集める」と「ぶらさない」の両立です。手ぶれ補正はオン、絞りは開放、ISO感度は1600〜6400が目安です。シャッター速度は「1／焦点距離」より速く（広角なら1/30〜1/60秒が目安）保ちます。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>手ぶれ補正がオンになっているか確かめます</li>
+      <li>絞りを開放にします</li>
+      <li>ISO感度をオートにし、上限を6400ほどに設定します</li>
+      <li>脇を締めて構え、同じ場面を連写します</li>
+      <li>あとで、止まっているものを選びます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>拡大して、ぶれていないか</li>
+      <li>ざらつき（ノイズ）が気になる程度で収まっているか</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>手持ちでは完璧を狙いません。「明るいレンズ、高めのISO、連写して選ぶ」が現実的な答えだと思っています。多少のざらつきは、夜の雰囲気として受け入れます。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>ぶれるときは、壁や柱に体を預けて安定させるか、シャッター速度を上げます。暗すぎるときは、露出補正をプラス側に寄せます。</p>
+    </div>
+  </div>
+
+  <div id="panel-check" class="panel hidden">
+    <h3>撮った写真を確認して、ピントと明るさを見直したい</h3>
+    <p class="tags"><span class="tag">すべての条件に共通</span></p>
+    <h4>方法と設定</h4>
+    <p>確認の道具は3つあります。再生画面の拡大表示（ピントの確認）、ヒストグラム（明るさの偏り）、ハイライト警告（白く飛んだ場所を点滅で知らせる表示）です。ハイライト警告は、カメラの設定でオンにしておきます。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>撮ったら、その場でまず1枚再生します</li>
+      <li>顔を拡大して、目にピントが合っているか見ます</li>
+      <li>ヒストグラムを見て、明るさが片寄っていないか、白飛び・黒つぶれがないか見ます</li>
+      <li>おかしいところがあれば、設定を直してその場で撮り直します</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>目のピント（小さい画面のままでは分かりません。必ず拡大します）</li>
+      <li>ヒストグラムの両端（右端に寄りすぎ＝白飛び、左端に寄りすぎ＝黒つぶれ）</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>確認は全部の写真にするのではなく、「最初の1枚」と「光や場面が変わったとき」に絞ります。現場で気づけば撮り直せますが、家に帰ってからでは遅いからです。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>ピントが後ろのものに合っているときは、AFエリアの設定を見直します。明るさが写真ごとにばらつくときは、露出補正の戻し忘れや、測光モードの切り替え忘れを確かめます。</p>
+    </div>
+  </div>
+
+  <div id="panel-face" class="panel hidden">
+    <h3>顔が暗く撮れたとき、明るく撮り直したい</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">静止している</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>明るい空や窓を背にすると、カメラは画面全体の平均で明るさを決めるため、顔だけが暗くなります。腕の問題ではなく、測光（明るさの測り方）のクセです。顔で測る「スポット測光」や「部分測光」と、露出補正＋0.7〜＋1.3が手当てになります。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>相手の背後に、明るい空や窓がないか見ます</li>
+      <li>測光をスポット測光（または部分測光）にして、顔で明るさを測ります</li>
+      <li>露出補正を＋0.7〜＋1.3ほど、明るい側に寄せます</li>
+      <li>可能なら立ち位置を変えて、光が顔の正面や斜め前から当たる場所にします</li>
+      <li>試し撮りをして、顔の明るさを確認してから本番を撮ります</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>顔の明るさが、見た目に近いか</li>
+      <li>背景が白く飛びすぎていないか</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>私はまず顔で測って1枚撮り、画面で確認してから本番に入ります。「どこで測るか」を決めるだけで、失敗はずいぶん減ります。逆光は避けるものではなく、使い分けるものだと思っています。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>背景が真っ白になるときは、補正を少し戻します。どうしても逆光のときは、昼間でもフラッシュを光らせる（日中シンクロ）と顔が持ち上がります。その場合は発光を弱めにすると自然です。</p>
+    </div>
+  </div>
+
+  <div id="panel-compose" class="panel hidden">
+    <h3>主役を大きく、見やすく撮りたい</h3>
+    <p class="tags"><span class="tag">すべての条件に共通</span></p>
+    <h4>方法と設定</h4>
+    <p>これは設定ではなく、画面の組み立て（構図）の項目です。道具は「近づく／ズームする」「縦位置」「三分割法」「背景の整理」「目線の高さ」の5つ。カメラのグリッド（格子）表示をオンにしておくと、三分割の目安が見えます。</p>
+    <h4>手順</h4>
+    <ol>
+      <li>グリッド表示をオンにします</li>
+      <li>まず自分が近づくか、ズームして、主役を大きく画面に入れます</li>
+      <li>主役を、格子の交わる点あたりに置きます（ど真ん中から少し外す）</li>
+      <li>背景に余計なもの（電柱、他の人の頭など）が入っていないか見ます</li>
+      <li>子どもの写真では、しゃがんで目線の高さにカメラを下げます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>主役が画面の主役になっているか（小さく写っていないか）</li>
+      <li>画面の端に、不要なものが入り込んでいないか</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>順番は「まず近づく」です。足で寄れないときだけズームし、切り取るのは最後の手段にしています。子どもの写真は、大人の目線で見下ろすより、しゃがんで目線を合わせたほうが、表情が生きてきます。</p>
+    </div>
+    <h4>うまくいかないとき</h4>
+    <div class="help">
+      <p>主役が小さいときは、遠慮せずもう一歩近づくか、望遠側にします。背景がごちゃごちゃするときは、自分の角度を変えて、背景を空や壁だけにすると収まります。</p>
+    </div>
+  </div>
+
+  <div id="scene-undokai" class="panel hidden">
+    <h3>場面：運動会（かけっこ・ダンス）</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">動いている</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>シャッター速度優先モード（S／Tv）で1/1000秒、ISO感度はオート、AFはAF-C＋ゾーンAF（またはトラッキング）、連写オン。これが運動会の基本形です。曇りの日や夕方に近づいたら、速度を1/500秒まで落とすか、ISOの上限を上げます。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>プログラム（順番表）を見て、自分の子・孫が出る種目とコースを先に確かめます</li>
+      <li>ゴール前や、ダンスの隊形が正面から見える位置など、「ここを通る・ここで決まる」場所を先に決めて待ち構えます</li>
+      <li>シャッターを半押ししたまま相手を追い続け、見せ場で連写します</li>
+      <li>種目の合間に1枚再生して拡大し、目が止まって写っているか確かめます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>顔や目が止まって写っているか（拡大して確認）</li>
+      <li>白い体操服が白飛びしていないか（気になるときは露出補正−0.3）</li>
+    </ul>
+    <div class="voice">
+      <p class="who">経験者の判断・工夫（高橋修一）</p>
+      <p>運動会は「追いかける」より「待ち構える」ほうが当たります。全部の種目を撮ろうとせず、見せ場を2つ3つに絞るのが私のやり方です。ぶれた写真は直せませんが、少しざらついた写真は残せます。迷ったら速度優先です。</p>
+    </div>
+    <button class="link-btn" data-open="kids">くわしい項目「動く子どもをぶらさず撮りたい」を開く</button>
+  </div>
+
+  <div id="scene-ceremony" class="panel hidden">
+    <h3>場面：入学式・卒業式（校門前の記念写真）</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">静止している</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>絞り優先モード（A／Av）でF4〜F5.6、ISOはオート（100〜400）、瞳AFオン、ホワイトバランスはオート。看板や校門を背景に入れる定番の場面です。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>看板が正面から読める位置に立ってもらい、自分は少し下がります</li>
+      <li>順光（太陽を背にする向き）だと顔が明るくなります。まぶしそうなら日陰の端が無難です</li>
+      <li>縦位置で全身、横位置で寄った顔、と2パターンを撮ります</li>
+      <li>人が途切れる瞬間は短いので、準備を終えてから並んでもらいます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>目にピントが合っているか、顔が暗くなっていないか</li>
+      <li>看板の文字が切れていないか</li>
+    </ul>
+  </div>
+
+  <div id="scene-stage" class="panel hidden">
+    <h3>場面：室内の発表会・学芸会</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">動いている</span><span class="tag">室内</span></p>
+    <h4>方法と設定</h4>
+    <p>シャッター速度優先で1/250秒（踊りが速ければ1/500秒）、絞りは開放、ISOはオートで上限6400、AF-C＋ゾーンAF。舞台は客席よりずっと明るいので、露出補正−0.7ほどで白飛びを防ぎます。フラッシュは使わないのが基本です（禁止の会場も多い）。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>席はなるべく前寄り・通路側を確保します。遠い客席からでは望遠でも厳しくなります</li>
+      <li>開演前に舞台の明かりで試し撮りし、明るさと色を確かめます</li>
+      <li>スポットライトの当たった顔で測ると、背景が落ちて主役が浮かびます</li>
+      <li>決めポーズやお辞儀など「止まる瞬間」を狙うと、ぶれずに撮れます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>衣装の白い部分が飛んでいないか</li>
+      <li>色が黄色すぎないか（気になるときはホワイトバランスを電球側へ）</li>
+    </ul>
+  </div>
+
+  <div id="scene-play" class="panel hidden">
+    <h3>場面：公園で遊ぶ子ども・ペット</h3>
+    <p class="tags"><span class="tag">人物・物撮りその他</span><span class="tag">動いている</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>シャッター速度優先で1/1000秒（走る犬なら1/2000秒も）、AF-C＋トラッキング、連写オン、ISOオート。動きが読めない相手なので、速さと追随が頼りです。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>しゃがんで、子どもやペットの目線の高さまでカメラを下げます</li>
+      <li>向かってくる動きはピントが外れやすいので、横切る動きを狙うと当たりが増えます</li>
+      <li>連写は短く区切って何度か。あとで一番いい表情を選びます</li>
+      <li>ボールやおもちゃなど、視線の先にあるものも一緒に入れると場面が伝わります</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>目にピントが来ているか（鼻先に合っているものは惜しい1枚）</li>
+      <li>背景に他の人の顔が大きく入っていないか</li>
+    </ul>
+  </div>
+
+  <div id="scene-travel" class="panel hidden">
+    <h3>場面：旅行の景色・夕景</h3>
+    <p class="tags"><span class="tag">風景</span><span class="tag">静止している</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>絞り優先でF8〜F11、ISOは100〜200に固定、AF-Sのシングルポイント、グリッド表示オン。夕景ならホワイトバランスを晴天・曇天に固定し、露出補正−0.7〜−1.3で色を濃くします。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>まず水平を取ること。グリッドの横線を地平線や建物に合わせます</li>
+      <li>手前に何か（花、看板、人の後ろ姿）を入れると、景色に奥行きが出ます</li>
+      <li>同じ場所で、広く撮ったものと寄ったもの、2パターンを残します</li>
+      <li>夕景は日没後10分ほどがいちばん色が深い時間です。早々に切り上げないこと</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>水平の傾きと、空の色の濃さ</li>
+      <li>画面の端にゴミ箱や電線など余計なものが入っていないか</li>
+    </ul>
+    <button class="link-btn" data-open="sunset">くわしい項目「夕景をきれいに撮りたい」を開く</button>
+  </div>
+
+  <div id="scene-night" class="panel hidden">
+    <h3>場面：夜景・イルミネーション</h3>
+    <p class="tags"><span class="tag">風景</span><span class="tag">静止している</span><span class="tag">屋外</span></p>
+    <h4>方法と設定</h4>
+    <p>手ぶれ補正オン、絞り開放、ISOはオートで上限6400、シャッター速度は1/30〜1/60秒を目安に保ちます。人物も入れるなら、人物に近くの明かりの下に立ってもらうと顔が持ち上がります。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>脇を締め、手すりや柱に体を預けて構えます</li>
+      <li>同じ場面を連写し、あとで止まっているものを選びます</li>
+      <li>完全に暗くなる前の「青い空が残る時間」だと、空と明かりの両方が写ります</li>
+      <li>明かりの玉ボケを楽しむなら、あえてピントを少し外す撮り方もあります</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>拡大してぶれていないか、ざらつきが許せる程度か</li>
+      <li>明かりが白く飛びすぎていないか</li>
+    </ul>
+    <button class="link-btn" data-open="night">くわしい項目「夜景を手持ちで撮りたい」を開く</button>
+  </div>
+
+  <div id="scene-mono" class="panel hidden">
+    <h3>場面：室内の物撮り（出品・記録用の写真）</h3>
+    <p class="tags"><span class="tag">物撮り・その他</span><span class="tag">静止している</span><span class="tag">室内</span></p>
+    <h4>方法と設定</h4>
+    <p>絞り優先でF5.6〜F8（品物全体にピントを合わせる）、ISOは低めに固定（100〜400）、AF-S、ホワイトバランスは光源に合わせるかオート。窓際の自然光が一番きれいに写ります。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>昼間、窓際の明るい場所に品物を置きます。直射日光は避け、カーテン越しの柔らかい光が向きます</li>
+      <li>背景は白い紙や布で無地にします。しわは伸ばしておきます</li>
+      <li>正面・斜め45度・裏側や傷の寄り、と最低3枚を撮ります</li>
+      <li>大きさが伝わるよう、コインや手と一緒に撮った1枚も添えます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>色が実物と違っていないか（白い背景が白く写っているかが目安）</li>
+      <li>端までピントが合っているか、影が濃すぎないか</li>
+    </ul>
+  </div>
+
+  <div id="scene-portrait" class="panel hidden">
+    <h3>場面：人物の記念写真（室内・家族の集まり）</h3>
+    <p class="tags"><span class="tag">人物</span><span class="tag">静止している</span><span class="tag">室内</span></p>
+    <h4>方法と設定</h4>
+    <p>絞り優先でF4〜F5.6（人数が多い集合写真はF5.6〜F8）、瞳AFオン、ISOはオートで上限3200。フラッシュを使うなら、天井や壁に反射させる（バウンス）と自然な明るさになります。</p>
+    <h4>手順・ポイント</h4>
+    <ol>
+      <li>窓からの光が顔の正面〜斜め前から当たる向きに並んでもらいます</li>
+      <li>集合写真は前後の列で顔の大きさがそろうよう、椅子や段差を使います</li>
+      <li>「撮りますよ」の声かけの直後が一番表情がそろいます。2〜3枚続けて撮ります</li>
+      <li>全員の目が開いているか、その場で拡大して確かめます</li>
+    </ol>
+    <h4>確かめるポイント</h4>
+    <ul class="points">
+      <li>全員の目にピントが合っているか、目をつぶっている人がいないか</li>
+      <li>顔に蛍光灯の緑っぽい色かぶりが出ていないか</li>
+    </ul>
+    <button class="link-btn" data-open="bokeh">くわしい項目「背景をぼかして人物を浮かび上がらせたい」を開く</button>
+  </div>
+
+  <div class="grow">
+    <h2>このガイドは、あとから育てられます</h2>
+    <p>項目はすべて、同じ型（やりたいこと → 方法と設定 → 手順 → 確かめるポイント → 経験者の判断・工夫 → うまくいかないとき）で作られています。
+    新しい項目も、この型に当てはめるだけで1件ずつ追加でき、検索や「選んで探す」にも加わります。最初から全部そろえる必要はありません。
+    「条件で選ぶ」のガイドは、被写体ごとの基本に、動きと場所の調整を組み合わせて作られています。場面も、条件の組み合わせごとに足していけます。</p>
+    <p>次に足す候補：</p>
+    <div class="chips">
+      <span class="chip">色が思った色と違うときに直したい（追加予定）</span>
+      <span class="chip">場面：電車・乗り物を撮る（追加予定）</span>
+    </div>
+  </div>
+</main>
+<footer>
+  光を読む写真塾 ― 撮影ガイド（見本・完成形）<br>
+  シニアのためのAIエージェント実践講座　教材サンプル
+</footer>
+<script>
+  /* ---------- 項目（目的カード） ---------- */
+  var items = [
+    { id: 'bokeh',   title: '背景をぼかして人物を浮かび上がらせたい',       desc: 'ピントとレンズ／人物',     tags: '人物・静止している・屋外・室内', keywords: 'ぼかし ボケ 背景 人物 ポートレート 絞り 望遠 ピント' },
+    { id: 'sunset',  title: '夕景をきれいに撮りたい',                       desc: '光と色／風景・夕景',       tags: '風景・静止している・屋外', keywords: '夕景 夕焼け 夕方 空 色 オレンジ ホワイトバランス 風景' },
+    { id: 'kids',    title: '動く子どもをぶらさず撮りたい',                 desc: '露出・ピント／動く被写体', tags: '人物・動いている・屋外', keywords: 'ぶれ ブレ 動く 子ども 孫 運動会 シャッター速度 連写 スポーツ' },
+    { id: 'night',   title: '夜景を手持ちで撮りたい',                       desc: '露出・光／夜景',           tags: '風景・静止している・屋外', keywords: '夜景 夜 手持ち 暗い ISO イルミネーション ざらつく ノイズ' },
+    { id: 'check',   title: '撮った写真を確認して、ピントと明るさを見直したい', desc: '撮影後の確認',         tags: 'すべての条件に共通', keywords: '確認 ピント 明るさ ヒストグラム 再生 拡大 見直し 白飛び 黒つぶれ' },
+    { id: 'face',    title: '顔が暗く撮れたとき、明るく撮り直したい',       desc: '露出補正・逆光の立て直し', tags: '人物・静止している・屋外', keywords: '顔 暗い 逆光 明るく 露出補正 測光 スポット 人物' },
+    { id: 'compose', title: '主役を大きく、見やすく撮りたい',               desc: '構図',                     tags: 'すべての条件に共通', keywords: '構図 主役 大きく 小さい 三分割 縦 近づく ズーム 切り取り' }
+  ];
+
+  /* ---------- 場面 ---------- */
+  var scenes = [
+    { id: 'undokai',  title: '運動会（かけっこ・ダンス）',           desc: 'この講座の中心の場面', subjects: ['person'],        motion: 'move',  place: 'out', keywords: '運動会 かけっこ ダンス 孫 子ども ぶれ' },
+    { id: 'ceremony', title: '入学式・卒業式（校門前の記念写真）',   desc: '看板の前で記念に',     subjects: ['person'],        motion: 'still', place: 'out', keywords: '入学式 卒業式 校門 看板 記念写真' },
+    { id: 'stage',    title: '室内の発表会・学芸会',                 desc: '舞台を客席から',       subjects: ['person'],        motion: 'move',  place: 'in',  keywords: '発表会 学芸会 舞台 室内 ダンス 劇' },
+    { id: 'play',     title: '公園で遊ぶ子ども・ペット',             desc: '動きの読めない相手',   subjects: ['person', 'mono'], motion: 'move', place: 'out', keywords: '公園 遊び ペット 犬 子ども 追いかけ' },
+    { id: 'travel',   title: '旅行の景色・夕景',                     desc: '旅先の風景を残す',     subjects: ['land'],          motion: 'still', place: 'out', keywords: '旅行 景色 風景 夕景 夕焼け 絶景' },
+    { id: 'night',    title: '夜景・イルミネーション',               desc: '手持ちで夜を撮る',     subjects: ['land'],          motion: 'still', place: 'out', keywords: '夜景 イルミネーション 夜 明かり' },
+    { id: 'mono',     title: '室内の物撮り（出品・記録用）',         desc: '品物をきれいに残す',   subjects: ['mono'],          motion: 'still', place: 'in',  keywords: '物撮り 出品 フリマ 記録 品物 商品' },
+    { id: 'portrait', title: '人物の記念写真（室内・家族の集まり）', desc: 'みんなで集まった日に', subjects: ['person'],        motion: 'still', place: 'in',  keywords: '記念写真 集合写真 家族 室内 誕生日' }
+  ];
+  var subjectLabels = { person: '人物', land: '風景', mono: '物撮り・その他' };
+  var motionLabels = { move: '動いている', still: '静止している' };
+  var placeLabels = { out: '屋外', in: '室内' };
+
+  function openPanel(panelId) {
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.add('hidden'); });
+    if (panelId) {
+      var panel = document.getElementById(panelId);
+      panel.classList.remove('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  function openItem(id) { openPanel('panel-' + id); }
+  function openScene(id) { openPanel('scene-' + id); }
+
+  document.querySelectorAll('.link-btn[data-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openItem(btn.getAttribute('data-open')); });
+  });
+
+  /* ---------- 項目・場面のボタン ---------- */
+  var itemList = document.getElementById('item-list');
+  var sceneList = document.getElementById('scene-list');
+
+  function makeItemButton(item) {
+    var btn = document.createElement('button');
+    btn.className = 'item-btn';
+    btn.appendChild(document.createTextNode(item.title));
+    var small = document.createElement('small');
+    small.textContent = item.desc + '｜' + item.tags;
+    btn.appendChild(small);
+    btn.addEventListener('click', function () { openItem(item.id); });
+    return btn;
+  }
+  items.forEach(function (item) { itemList.appendChild(makeItemButton(item)); });
+
+  function sceneMatches(scene) {
+    if (!sel.subject || !sel.motion || !sel.place) { return false; }
+    return scene.subjects.indexOf(sel.subject) >= 0 && scene.motion === sel.motion && scene.place === sel.place;
+  }
+  function renderScenes() {
+    sceneList.innerHTML = '';
+    var sorted = scenes.slice().sort(function (a, b) {
+      return (sceneMatches(b) ? 1 : 0) - (sceneMatches(a) ? 1 : 0);
+    });
+    var anySelected = sel.subject || sel.motion || sel.place;
+    sorted.forEach(function (scene) {
+      var btn = document.createElement('button');
+      btn.className = 'item-btn scene-btn';
+      var matched = sceneMatches(scene);
+      if (matched) { btn.classList.add('matched'); }
+      else if (anySelected) { btn.classList.add('dim'); }
+      var label = document.createTextNode(scene.title);
+      btn.appendChild(label);
+      if (matched) {
+        var badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '選んだ条件に合います';
+        btn.appendChild(badge);
+      }
+      var small = document.createElement('small');
+      small.textContent = scene.desc + '｜' + scene.subjects.map(function (s) { return subjectLabels[s]; }).join('・') + '・' + motionLabels[scene.motion] + '・' + placeLabels[scene.place];
+      btn.appendChild(small);
+      btn.addEventListener('click', function () { openScene(scene.id); });
+      sceneList.appendChild(btn);
+    });
+  }
+
+  /* ---------- 言葉で探す（項目＋場面） ---------- */
+  var search = document.getElementById('search');
+  var results = document.getElementById('results');
+  search.addEventListener('input', function () {
+    var q = search.value.trim();
+    results.innerHTML = '';
+    if (!q) { return; }
+    var found = 0;
+    items.forEach(function (s) {
+      if ((s.title + ' ' + s.desc + ' ' + s.keywords).indexOf(q) >= 0) {
+        results.appendChild(makeItemButton(s)); found++;
+      }
+    });
+    scenes.forEach(function (s) {
+      if ((s.title + ' ' + s.desc + ' ' + s.keywords).indexOf(q) >= 0) {
+        var btn = document.createElement('button');
+        btn.className = 'item-btn';
+        btn.appendChild(document.createTextNode('場面：' + s.title));
+        var small = document.createElement('small');
+        small.textContent = s.desc;
+        btn.appendChild(small);
+        btn.addEventListener('click', function () { openScene(s.id); });
+        results.appendChild(btn); found++;
+      }
+    });
+    if (found === 0) {
+      var none = document.createElement('p');
+      none.className = 'no-result';
+      none.textContent = '見つかりませんでした。別の言葉で試すか、「条件で選ぶ」「場面で選ぶ」を使ってください。';
+      results.appendChild(none);
+    }
+  });
+
+  /* ---------- 条件で選ぶ ---------- */
+  var sel = { subject: null, motion: null, place: null };
+
+  var subjectBase = {
+    person: {
+      mode: '絞り優先（A／Av）',
+      aperture: 'F2.8〜F5.6（背景をぼかすなら開放寄り。集合写真はF5.6〜F8）',
+      af: '瞳AF・顔検出をオン。AFはAF-S（一点に合わせる）',
+      metering: '評価測光（顔が暗いときはスポット測光か露出補正＋0.7〜＋1.3）',
+      points: ['ピントは目に合わせ、撮ったら拡大して確かめる', '人物と背景を離すと、背景がぼけて主役が立つ']
+    },
+    land: {
+      mode: '絞り優先（A／Av）',
+      aperture: 'F8〜F11（手前から奥までピントを合わせる）',
+      af: 'AF-Sのシングルポイント（合わせたい場所に置く）',
+      metering: '評価測光（空が白く飛ぶときは露出補正−）',
+      points: ['グリッド表示をオンにして、水平を取る', '手前に何か入れると奥行きが出る。寄った写真と広い写真の2パターンを残す']
+    },
+    mono: {
+      mode: '絞り優先（A／Av）',
+      aperture: 'F5.6〜F8（品物全体にピントを合わせる）',
+      af: 'AF-Sのシングルポイント（品物の中心に合わせる）',
+      metering: '評価測光（白い背景では露出補正＋0.7ほどで白を白く）',
+      points: ['窓際の柔らかい自然光で撮ると、色と質感が正しく出る', '背景は無地にして、正面・斜め・寄りの3枚を残す']
+    }
+  };
+  var ssTable = {
+    'move-out': '1/1000秒前後（走る動きを止める目安）',
+    'move-in': '1/250〜1/500秒（光が少ないので、速さと明るさの両立を狙う）',
+    'still-out': '1/125秒以上（手ぶれしない速さで十分）',
+    'still-in': '1/60秒以上（手ぶれ補正をオンにして、体を支えて構える）'
+  };
+  var motionPoint = {
+    move: 'シャッターを半押ししたまま相手を追い続け、見せ場で連写する',
+    still: '焦らず1枚ずつ。撮ったらその場で拡大して確認する'
+  };
+  var placePoint = {
+    out: '逆光では主役が暗くなりやすい。露出補正＋や立ち位置の変更で対処する',
+    in: '窓際など明るい場所に寄る。フラッシュは天井や壁に反射させると自然になる'
+  };
+
+  function buildGuide() {
+    var wait = document.getElementById('guide-wait');
+    var body = document.getElementById('guide-body');
+    if (!sel.subject || !sel.motion || !sel.place) {
+      wait.classList.remove('hidden');
+      body.classList.add('hidden');
+      var rest = [];
+      if (!sel.subject) { rest.push('被写体'); }
+      if (!sel.motion) { rest.push('動き'); }
+      if (!sel.place) { rest.push('場所'); }
+      wait.textContent = 'あと「' + rest.join('」「') + '」を選ぶと、ここに撮影ガイドが出ます。';
+      return;
+    }
+    wait.classList.add('hidden');
+    body.classList.remove('hidden');
+    var base = subjectBase[sel.subject];
+    var move = sel.motion === 'move';
+    document.getElementById('guide-title').textContent =
+      subjectLabels[sel.subject] + ' × ' + motionLabels[sel.motion] + ' × ' + placeLabels[sel.place] + ' の撮影ガイド';
+    var rows = [
+      ['撮影モード', move ? 'シャッター速度優先（S／Tv）' : base.mode],
+      ['シャッター速度', ssTable[sel.motion + '-' + sel.place]],
+      ['絞り', base.aperture + (move && sel.place === 'in' ? '（暗いので開放寄りに）' : '')],
+      ['ISO感度', sel.place === 'out'
+        ? (sel.motion === 'still' ? '100〜200に固定（画質が良い）' : '100〜400、またはオート')
+        : 'オート（上限3200〜6400）。ざらつきより、ぶれ防止を優先する'],
+      ['ピント（AF）', move ? 'AF-C（動きに追随）＋ゾーンAF／トラッキング。連写もオン' : base.af],
+      ['測光', base.metering],
+      ['ホワイトバランス', sel.place === 'out'
+        ? 'オート（夕景は「晴天」「曇天」に固定すると色が残る）'
+        : 'オート（電球や蛍光灯で色がおかしいときは、光源に合わせる）']
+    ];
+    var table = document.getElementById('guide-table');
+    table.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th'); th.textContent = r[0];
+      var td = document.createElement('td'); td.textContent = r[1];
+      tr.appendChild(th); tr.appendChild(td);
+      table.appendChild(tr);
+    });
+    var pts = base.points.concat([motionPoint[sel.motion], placePoint[sel.place]]);
+    var ul = document.getElementById('guide-points');
+    ul.innerHTML = '';
+    pts.forEach(function (p) {
+      var li = document.createElement('li');
+      li.textContent = p;
+      ul.appendChild(li);
+    });
+    var matched = scenes.filter(sceneMatches);
+    var gl = document.getElementById('guide-scenes');
+    if (matched.length > 0) {
+      gl.textContent = 'この条件に合う場面：' + matched.map(function (s) { return s.title; }).join('／') + '（下の「場面で選ぶ」の先頭に出ています）';
+    } else {
+      gl.textContent = 'この条件に合う場面はまだありません。下の項目（撮りたい絵）から探してください。';
+    }
+  }
+
+  function setupCond(groupId, key) {
+    var group = document.getElementById(groupId);
+    group.querySelectorAll('.cond-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('.cond-btn').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        sel[key] = btn.getAttribute('data-value');
+        buildGuide();
+        renderScenes();
+      });
+    });
+  }
+  setupCond('cond-subject', 'subject');
+  setupCond('cond-motion', 'motion');
+  setupCond('cond-place', 'place');
+  buildGuide();
+  renderScenes();
+
+  /* ---------- 撮影前チェックリスト ---------- */
+  var precheck = document.getElementById('precheck');
+  var progress = document.getElementById('precheck-progress');
+  function updateProgress() {
+    var boxes = precheck.querySelectorAll('input[type="checkbox"]');
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) { done++; } });
+    progress.textContent = done + '／' + boxes.length + ' 済み' + (done === boxes.length ? '　準備ができました' : '');
+  }
+  precheck.addEventListener('change', updateProgress);
+  document.getElementById('precheck-reset').addEventListener('click', function () {
+    precheck.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; });
+    updateProgress();
+  });
+</script>
+</body>
+</html>
